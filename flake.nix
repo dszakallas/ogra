@@ -44,7 +44,7 @@
           src = ./.;
 
           #+update .#backend.goModules
-          vendorHash = "sha256-lSq9/Nd/jTggxnYCB4u17crYgJCj9ejSPeUAM3t6wu0=";
+          vendorHash = "sha256-PbNr83AA11x+3EbxHbqG94OkFer7Q28A4ZGGRa0sHH4=";
 
           proxyVendor = true;
 
