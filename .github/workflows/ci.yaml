@@ -40,8 +40,8 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           
-          # Run the standalone script to update the Nix hashes if dependencies changed
-          ./scripts/update-nix-hashes.sh
+          # Update Nix hashes if dependencies changed
+          generate-line --fix flake.nix
 
           git add -A
           if ! git diff --cached --quiet; then

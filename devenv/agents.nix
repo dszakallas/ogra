@@ -6,8 +6,8 @@
   ...
 }:
 let
-  dotfiles-common = inputs.dotfiles-common;
-  lib' = dotfiles-common.lib;
+  bikeshed = inputs.bikeshed;
+  lib' = bikeshed.lib;
   mcpServers = {
     playwright = {
       type = "stdio";
@@ -42,7 +42,7 @@ let
 in
 {
   imports = [
-    inputs.dotfiles-common.devenvModules.agents
+    inputs.bikeshed.devenvModules.agents
   ];
 
   agents = {
