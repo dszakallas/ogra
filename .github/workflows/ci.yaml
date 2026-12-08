@@ -29,25 +29,5 @@ jobs:
       - name: Build backend package with Nix
         run: nix build .#backend --extra-experimental-features "nix-command flakes"
       - name: Apply autofixes
-        if: |
-          failure() && (
-            contains(github.event.pull_request.labels.*.name, 'autofix') ||
-            github.actor == 'renovate[bot]' ||
-            startsWith(github.head_ref, 'renovate/')
-          )
-        shell: devenv shell bash -- -e {0}
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          
-          # Update Nix hashes if dependencies changed
-          generate-line --fix flake.nix
-
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: apply autofixes"
-            FIX_COMMIT_SHA=$(git rev-parse HEAD)
-            git checkout ${{ github.head_ref }}
-            git cherry-pick ${FIX_COMMIT_SHA}
-            git push origin ${{ github.head_ref }}
-          fi
+        if: failure()
+        uses: dszakallas/github-actions/autofix@v2.0.0
