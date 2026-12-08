@@ -8,8 +8,8 @@ inputs:
         follows: nixpkgs
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
-  dotfiles-common:
-    url: github:dszakallas/dotfiles-common
+  bikeshed:
+    url: github:dszakallas/bikeshed
     inputs:
       nixpkgs:
         follows: nixpkgs

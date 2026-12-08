@@ -43,7 +43,7 @@
           version = "develop";
           src = ./.;
 
-          #+update .#backend.goModules
+          # +generated nix-hash .#backend.goModules
           vendorHash = "sha256-lSq9/Nd/jTggxnYCB4u17crYgJCj9ejSPeUAM3t6wu0=";
 
           proxyVendor = true;

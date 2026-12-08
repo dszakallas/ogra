@@ -7,7 +7,7 @@
 }@args:
 {
   imports = [
-    inputs.dotfiles-common.devenvModules.recommended
+    inputs.bikeshed.devenvModules.recommended
   ];
 
   profiles = {
@@ -24,6 +24,7 @@
     pkgs.playwright-test
     pkgs.kustomize
     inputs.kustomize-plugins.packages.${pkgs.stdenv.system}.default
+    inputs.bikeshed.packages.${pkgs.stdenv.system}.bikeshed-generate-line
     (pkgs.python3.withPackages (ps: [ ps.pyyaml ]))
   ];
 
@@ -80,10 +81,10 @@
     update-nix-hashes = {
       enable = true;
       name = "Update Nix Hashes";
-      entry = "./scripts/update-nix-hashes.sh";
+      entry = "generate-line --fix flake.nix";
       language = "system";
       files = "(\\.nix|go\\.mod|go\\.sum)$";
-      pass_filenames = true;
+      pass_filenames = false;
     };
   };
 

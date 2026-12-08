@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "bikeshed": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "home-manager": "home-manager",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796686569,
+        "narHash": "sha256-jDINUcWkve7XB5RkB8VWXamDNC/76orwY8c9SWMyFJc=",
+        "owner": "dszakallas",
+        "repo": "bikeshed",
+        "rev": "abc679e613c3a717a0aab53da95490aeee90220c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dszakallas",
+        "repo": "bikeshed",
+        "type": "github"
+      }
+    },
     "devenv": {
       "locked": {
         "dir": "src/modules",
@@ -14,28 +36,6 @@
         "dir": "src/modules",
         "owner": "cachix",
         "repo": "devenv",
-        "type": "github"
-      }
-    },
-    "dotfiles-common": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "home-manager": "home-manager",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793094997,
-        "narHash": "sha256-DEL4Occ01dXh9TcQTL9o4dm3AsJIXWYu+es3RR6SS4E=",
-        "owner": "dszakallas",
-        "repo": "dotfiles-common",
-        "rev": "aac5fc917dac026b1f0a776ed7ac69cc6116b02e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "dszakallas",
-        "repo": "dotfiles-common",
         "type": "github"
       }
     },
@@ -60,11 +60,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
         "type": "github"
       },
       "original": {
@@ -115,16 +115,16 @@
     "home-manager": {
       "inputs": {
         "nixpkgs": [
-          "dotfiles-common",
+          "bikeshed",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1780099287,
-        "narHash": "sha256-efIPwVGtIWIjWcznhaop6XN6HxnOL8800hF6CBNvlqQ=",
+        "lastModified": 1793193205,
+        "narHash": "sha256-X6xa6sGA7RnJQuZGbFMC+K+KToWAlBDCCjJXfTwEPsw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "7d8127d308c3fb9664f7e643eec944be74ebb37d",
+        "rev": "095fef2f265c3c0da4fe315efba8f8a04495ab34",
         "type": "github"
       },
       "original": {
@@ -194,8 +194,8 @@
     },
     "root": {
       "inputs": {
+        "bikeshed": "bikeshed",
         "devenv": "devenv",
-        "dotfiles-common": "dotfiles-common",
         "flake-utils": "flake-utils_2",
         "git-hooks": "git-hooks",
         "kustomize-plugins": "kustomize-plugins",
